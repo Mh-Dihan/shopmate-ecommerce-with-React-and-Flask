@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56">
+  <defs>
+    <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4AF37"/>
+      <stop offset="100%" style="stop-color:#F5E6A3"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="56" fill="#0A0A0A" rx="4"/>
+  <polygon points="12,10 32,10 42,28 32,46 12,46 2,28" fill="url(#lg)" opacity="0.9"/>
+  <text x="22" y="34" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#0A0A0A" text-anchor="middle">S</text>
+  <text x="58" y="36" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="3">SHOPMATE</text>
+</svg>

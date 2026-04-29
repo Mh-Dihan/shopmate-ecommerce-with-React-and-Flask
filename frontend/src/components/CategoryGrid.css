@@ -1,0 +1,82 @@
+.catgrid__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.catgrid__rest {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.catgrid__card {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: var(--t);
+  display: block;
+  aspect-ratio: 4/3;
+  background:
+    radial-gradient(circle at top right, rgba(255,255,255,0.12), transparent 28%),
+    linear-gradient(145deg, var(--bg-card), var(--bg-raised));
+}
+.catgrid__card--featured { aspect-ratio: auto; grid-row: 1; min-height: 420px; }
+.catgrid__card:hover { border-color: var(--border-h); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+
+.catgrid__img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+  object-position: center;
+  filter: saturate(1.02) contrast(1.02);
+}
+.catgrid__card:hover .catgrid__img { transform: scale(1.02); }
+
+.catgrid__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.28) 55%, rgba(5,5,5,0.08) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  transition: var(--t);
+}
+
+.catgrid__count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--cat-color, var(--gold)) 82%, white 18%);
+  margin-bottom: 4px;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.28);
+}
+.catgrid__name {
+  font-family: var(--font-d);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+.catgrid__arrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cat-color, var(--gold));
+  margin-top: 8px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: var(--t);
+}
+.catgrid__card:hover .catgrid__arrow { opacity: 1; transform: translateX(0); }
+
+@media(max-width: 768px) {
+  .catgrid__grid { grid-template-columns: 1fr; }
+  .catgrid__rest { grid-template-columns: 1fr 1fr; }
+  .catgrid__card--featured { aspect-ratio: 16/7; min-height: 0; }
+}
+@media(max-width: 480px) {
+  .catgrid__rest { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,254 @@
+.footer {
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  padding: 72px 0 32px;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr 2fr;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+
+/* Brand */
+.footer__logo { height: 34px; width: auto; margin-bottom: 16px; }
+.footer__tagline { font-size: 0.85rem; color: var(--text-3); line-height: 1.7; max-width: 240px; margin-bottom: 20px; }
+.footer__socials { display: flex; gap: 10px; }
+.footer__social {
+  width: 36px; height: 36px;
+  border-radius: var(--r-full);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-3);
+  transition: var(--t);
+}
+.footer__social:hover { border-color: var(--border-h); color: var(--gold); }
+
+/* Links */
+.footer__heading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+.footer__links { display: flex; flex-direction: column; gap: 10px; }
+.footer__link  { font-size: 0.83rem; color: var(--text-3); transition: var(--t); }
+.footer__link:hover { color: var(--gold); padding-left: 4px; }
+.footer__link-button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-align: left;
+}
+
+.footer__support-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(10, 10, 18, 0.7);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.footer__support-modal {
+  width: min(560px, 100%);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  padding: 24px;
+}
+
+.footer__support-modal--wide {
+  width: min(760px, 100%);
+}
+
+.footer__support-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.footer__support-kicker {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.footer__support-title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+.footer__support-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.footer__support-close:hover {
+  border-color: var(--border-h);
+  color: var(--text);
+}
+
+.footer__support-body {
+  display: grid;
+  gap: 12px;
+}
+
+.footer__support-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+
+.footer__roadmap {
+  display: grid;
+  gap: 0;
+  margin-top: 24px;
+}
+
+.footer__roadmap-step {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 18px;
+}
+
+.footer__roadmap-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer__roadmap-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 6px rgba(168, 85, 247, 0.08);
+}
+
+.footer__roadmap-line {
+  width: 2px;
+  flex: 1;
+  margin-top: 10px;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.55), rgba(255, 255, 255, 0.08));
+}
+
+.footer__roadmap-card {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 18px 18px 20px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at top right, rgba(168, 85, 247, 0.14), transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+}
+
+.footer__roadmap-phase {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.footer__roadmap-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.footer__roadmap-detail {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+/* Newsletter */
+.footer__newsletter-sub { font-size: 0.82rem; color: var(--text-3); margin-bottom: 14px; line-height: 1.6; }
+.footer__form { display: flex; flex-direction: column; gap: 8px; }
+.footer__input {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 11px 14px;
+  font-size: 0.83rem;
+  color: var(--text);
+  outline: none;
+  transition: var(--t);
+}
+.footer__input:focus { border-color: rgba(168,85,247,0.4); }
+.footer__input::placeholder { color: var(--text-3); }
+.footer__sub-btn { width: 100%; justify-content: center; }
+.footer__subscribed {
+  font-size: 0.85rem;
+  color: #4ADE80;
+  background: rgba(74,222,128,0.1);
+  border: 1px solid rgba(74,222,128,0.2);
+  border-radius: var(--r-md);
+  padding: 12px;
+  text-align: center;
+}
+.footer__trust { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+.footer__trust-item { font-size: 0.73rem; color: var(--text-3); display: flex; align-items: center; gap: 6px; }
+
+/* Bottom */
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer__copy { font-size: 0.78rem; color: var(--text-3); }
+.footer__legal { display: flex; gap: 20px; }
+.footer__legal-link { font-size: 0.75rem; color: var(--text-3); transition: var(--t); }
+.footer__legal-link:hover { color: var(--gold); }
+
+@media(max-width: 1100px) { .footer__top { grid-template-columns: 1fr 1fr 1fr; } }
+@media(max-width: 768px)  { .footer__top { grid-template-columns: 1fr 1fr; } }
+@media(max-width: 480px)  {
+  .footer__top { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; align-items: center; text-align: center; }
+  .footer__support-modal { padding: 20px; }
+  .footer__roadmap-step { grid-template-columns: 40px 1fr; gap: 14px; }
+  .footer__roadmap-dot { width: 30px; height: 30px; font-size: 0.75rem; box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.08); }
+  .footer__roadmap-card { padding: 16px; }
+}

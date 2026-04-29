@@ -1,0 +1,151 @@
+.trackguide__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 10, 18, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.trackguide__modal {
+  width: min(640px, 100%);
+  max-height: min(84vh, 720px);
+  overflow-y: auto;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  padding: 22px;
+}
+
+.trackguide__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.trackguide__kicker {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.trackguide__title {
+  margin: 0 0 8px;
+  font-size: 1.28rem;
+  color: var(--text);
+}
+
+.trackguide__intro {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-2);
+  max-width: 420px;
+}
+
+.trackguide__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.trackguide__close:hover {
+  color: var(--text);
+  border-color: var(--border-h);
+}
+
+.trackguide__roadmap {
+  display: grid;
+  gap: 0;
+}
+
+.trackguide__step {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+}
+
+.trackguide__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trackguide__card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  margin-bottom: 14px;
+  background:
+    radial-gradient(circle at top right, rgba(168, 85, 247, 0.14), transparent 45%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+}
+
+.trackguide__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(168, 85, 247, 0.18);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.trackguide__line {
+  width: 2px;
+  flex: 1;
+  margin-top: 8px;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.5), rgba(255, 255, 255, 0.08));
+}
+
+.trackguide__phase {
+  margin: 0 0 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.trackguide__card-title {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.trackguide__detail {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+@media (max-width: 640px) {
+  .trackguide__modal {
+    padding: 18px;
+  }
+
+  .trackguide__step {
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+  }
+}

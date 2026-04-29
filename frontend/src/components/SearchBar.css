@@ -1,0 +1,109 @@
+.searchbar {
+  position: relative;
+  width: 220px;
+  transition: width 0.3s var(--ease);
+}
+.searchbar--focused { width: 280px; }
+
+.searchbar__form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  padding: 0 14px;
+  height: 38px;
+  transition: var(--t);
+}
+.searchbar--focused .searchbar__form {
+  border-color: rgba(168,85,247,0.4);
+  background: var(--bg-card);
+}
+
+.searchbar__icon { color: var(--text-3); flex-shrink: 0; }
+.searchbar__input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 0.82rem;
+  color: var(--text);
+  min-width: 0;
+}
+.searchbar__input::placeholder { color: var(--text-3); }
+
+.searchbar__clear {
+  color: var(--text-3);
+  font-size: 0.7rem;
+  padding: 2px 4px;
+  border-radius: 3px;
+  transition: var(--t);
+}
+.searchbar__clear:hover { color: var(--text); }
+
+/* Dropdown */
+.searchbar__dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; right: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  z-index: 400;
+  animation: fadeUp 0.15s var(--ease);
+}
+
+.searchbar__result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  transition: var(--t);
+}
+.searchbar__result:hover { background: var(--bg-raised); }
+
+.searchbar__result-img {
+  width: 36px; height: 36px;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-raised);
+}
+.searchbar__result-info { flex: 1; min-width: 0; }
+.searchbar__result-name {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.searchbar__result-cat {
+  font-size: 0.7rem;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+.searchbar__result-price { font-size: 0.82rem; font-weight: 600; color: var(--gold); }
+
+.searchbar__see-all {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 0.78rem;
+  color: var(--gold);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  transition: var(--t);
+}
+.searchbar__see-all:hover { background: rgba(168,85,247,0.08); }
+
+@media(max-width: 640px) {
+  .searchbar { width: 100%; }
+  .searchbar--focused { width: 100%; }
+}
