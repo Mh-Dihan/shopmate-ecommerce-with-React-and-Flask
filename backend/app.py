@@ -5,6 +5,7 @@ Run: python app.py
 
 from pathlib import Path
 import sys
+import os
 
 DEPS_DIR = Path(__file__).resolve().parent / '.deps'
 if DEPS_DIR.exists():
@@ -29,7 +30,8 @@ from routes.chatbot import chatbot_bp
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
-    Path(app.config['UPLOAD_FOLDER']).mkdir(parents=True, exist_ok=True)
+    if not os.getenv('VERCEL'):
+        Path(app.config['UPLOAD_FOLDER']).mkdir(parents=True, exist_ok=True)
 
     # Extensions
     CORS(app, origins=app.config['CORS_ORIGINS'])
@@ -139,7 +141,7 @@ def _ensure_admin(app):
             user.role = 'admin'
             db.session.commit()
 
+app = create_app()
 
 if __name__ == '__main__':
-    app = create_app()
     app.run(host='0.0.0.0', port=5000, debug=True)

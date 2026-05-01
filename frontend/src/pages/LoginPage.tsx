@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
-import { initiateSocialLogin } from '../services/auth';
 import { authAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import './LoginPage.css';
@@ -15,7 +14,7 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const params = new URLSearchParams(location.search);
+  const params = useMemo(() => new URLSearchParams(location.search), [location.search]);
   const redirectTarget = params.get('redirect') || '/';
 
   useEffect(() => {
@@ -84,16 +83,10 @@ export default function LoginPage() {
     }
   };
 
-  const handleSocialLogin = (provider: 'google' | 'apple' | 'facebook') => {
-    setError('');
-    setSuccess('');
-    initiateSocialLogin(provider, redirectTarget);
-  };
-
   return (
     <div className="loginpage">
       <div className="loginpage__bg">
-        <img src="/assets/images/hero-banner.svg" alt="" className="loginpage__bg-img" />
+        <img src="/assets/images/pexels-ann-h-45017-24740676.jpg" alt="" className="loginpage__bg-img" />
       </div>
 
       <div className="loginpage__card">

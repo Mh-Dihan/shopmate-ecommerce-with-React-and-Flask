@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { adminAPI } from '../services/api';
@@ -44,11 +44,13 @@ export default function AdminPage() {
   const deliveredOrders = orders.filter((order) => order.status === 'delivered');
   const canceledOrders = orders.filter((order) => order.status === 'canceled');
 
-  const getStatusTrackingValue = (order: Order, status: Order['status']) =>
-    order.trackingHistory?.[status] || (status === 'pending' ? order.createdAt : '');
+  const getStatusTrackingValue = useCallback((order: Order, status: Order['status']) =>
+    order.trackingHistory?.[status] || (status === 'pending' ? order.createdAt : '')
+  , []);
 
-  const getCurrentTrackingValue = (order: Order) =>
-    getStatusTrackingValue(order, order.status) || order.trackingUpdatedAt || order.createdAt;
+  const getCurrentTrackingValue = useCallback((order: Order) =>
+    getStatusTrackingValue(order, order.status) || order.trackingUpdatedAt || order.createdAt
+  , [getStatusTrackingValue]);
 
   const formatAdminTime = (value?: string) => {
     if (!value) return 'Not updated yet';
@@ -120,7 +122,7 @@ export default function AdminPage() {
     return () => {
       active = false;
     };
-  }, [isAuthenticated, user?.role]);
+  }, [getCurrentTrackingValue, isAuthenticated, user?.role]);
 
   const updateOrderStatus = async (orderId: number, status: Order['status']) => {
     setSavingId(`order-${orderId}`);

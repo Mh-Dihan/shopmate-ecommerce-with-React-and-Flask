@@ -27,3 +27,7 @@ backend/uploads/
 # Editor
 .vscode/
 .idea/
+.vercel/
+frontend/.vercel/
+backend/.vercel/
+.neon

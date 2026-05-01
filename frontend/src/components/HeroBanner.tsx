@@ -11,7 +11,7 @@ const SLIDES = [
     ctaLink: '/products',
     accent: '#C084FC',
     bg: 'linear-gradient(135deg,#050505 0%,#140A1F 60%,#261138 100%)',
-    image: '/assets/images/hero-banner.svg',
+    image: '/assets/images/pexels-ann-h-45017-24740676.jpg',
   },
   {
     label: 'This Season',
@@ -21,7 +21,7 @@ const SLIDES = [
     ctaLink: '/products?category=Fashion',
     accent: '#C084FC',
     bg: 'linear-gradient(135deg,#050505 0%,#16081F 60%,#2E1242 100%)',
-    image: '/assets/images/category-fashion.svg',
+    image: '/assets/images/FashionBanner.jpg',
   },
   {
     label: 'Tech Essentials',
@@ -31,7 +31,7 @@ const SLIDES = [
     ctaLink: '/products?category=Electronics',
     accent: '#E9D5FF',
     bg: 'linear-gradient(135deg,#050505 0%,#0D0A14 55%,#201133 100%)',
-    image: '/assets/images/category-electronics.svg',
+    image: '/assets/images/Electronics.jpg',
   },
 ];
 

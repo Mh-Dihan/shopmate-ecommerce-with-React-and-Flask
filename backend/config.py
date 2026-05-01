@@ -11,6 +11,9 @@ class Config:
     SECRET_KEY             = os.getenv('SECRET_KEY', 'shoplux-secret-key-change-in-prod')
     SQLALCHEMY_DATABASE_URI= os.getenv('DATABASE_URL', 'sqlite:///shoplux.db')
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        'pool_pre_ping': True,
+    }
     JWT_SECRET_KEY         = os.getenv('JWT_SECRET_KEY', 'shoplux-jwt-secret-change-in-prod')
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(days=7)
     FRONTEND_URL           = os.getenv('FRONTEND_URL', 'http://127.0.0.1:3000')

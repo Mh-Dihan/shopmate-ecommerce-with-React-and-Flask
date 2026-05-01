@@ -1,6 +1,11 @@
 from . import db
-import bcrypt
 from datetime import datetime
+from werkzeug.security import check_password_hash, generate_password_hash
+
+try:
+    import bcrypt
+except ImportError:
+    bcrypt = None
 
 class User(db.Model):
     __tablename__ = 'users'
@@ -14,10 +19,12 @@ class User(db.Model):
     orders     = db.relationship('Order', backref='user', lazy=True)
 
     def set_password(self, raw: str):
-        self.password = bcrypt.hashpw(raw.encode(), bcrypt.gensalt()).decode()
+        self.password = generate_password_hash(raw)
 
     def check_password(self, raw: str) -> bool:
-        return bcrypt.checkpw(raw.encode(), self.password.encode())
+        if self.password.startswith('$2') and bcrypt:
+            return bcrypt.checkpw(raw.encode(), self.password.encode())
+        return check_password_hash(self.password, raw)
 
     @property
     def is_admin(self) -> bool:

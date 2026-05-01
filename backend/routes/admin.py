@@ -149,6 +149,12 @@ def upload_product_image():
     if denied:
         return denied
 
+    if os.getenv('VERCEL'):
+        return jsonify({
+            'success': False,
+            'message': 'Direct file uploads are disabled on Vercel. Use an external image URL for products.',
+        }), 501
+
     file = request.files.get('image')
     if not file or not file.filename:
         return jsonify({'success': False, 'message': 'Image file is required'}), 400
